@@ -1,4 +1,4 @@
-Note: Please refer to the  wiki page before reading the following explanations..
+Note: Please read [terminology](https://github.com/bennidi/mbassador/wiki/Terminology) before reading the following explanations..
 
 A message bus offers facilities for publishing messages to registered listeners. Messages can be dispatched
 synchronously or asynchronously and the dispatch mechanism can by controlled for each message handler and per message publication.
