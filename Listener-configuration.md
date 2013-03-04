@@ -28,7 +28,7 @@ of the specified message (the method parameter), the execution order of handlers
           <td>The primary message type consumed by a message handler is determined by the type of
               its parameter.Polymorphism does allow any sub type of that message type to be delivered
               to the handler as well, which is the default behaviour of any message handler.
-              The handler can be configured to not receiving any sub types by specifying thus using this
+              The handler can be configured to not receive any sub types by specifying thus using this
               property.
           </td>
           <td>false</td>
@@ -94,7 +94,7 @@ defined one, since it specifies a higher priority
 Since one parameter (the message) does not offer a great deal of flexibility if different types
 of messages should be consumed, there exists the possibility to wrap a message inside an envelope.
 An enveloped message handler specifies the message type it consumes by using the @Enveloped annotation
-in addition to the @Listener annotation. All configurations of @Listener apply to each of the specified
+in addition to the @Handler annotation. All configurations of @Handler apply to each of the specified
 message types.
 
         @Handler(dispatch = Mode.Synchronous, rejectSubtypes = true)
