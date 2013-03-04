@@ -1,4 +1,3 @@
-<h2>Terminology</h2>
 To avoid confusion and increase precision of the available documentation a common vocabulary of the most relevant concepts is necessary.
 Specifically, the terms "event" and "message" have their own definition within the context of the message bus system and as such require
 some clarification.
