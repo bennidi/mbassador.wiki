@@ -1,0 +1,1 @@
+MBassador can be used to support a variety of scenarios. This document aims to become a collection of use case descriptions and patterns as implemented by users of MBassador 
