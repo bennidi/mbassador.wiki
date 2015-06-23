@@ -12,11 +12,10 @@ For reasons which will become clear a bit later, the act of constructing a bus i
 
     private PubSubSupport<BusMessage> createBus(IBusConfiguration config, IPublicationErrorHandler publicationErrorHandler, ConfigurationErrorHandler
         configurationErrorHandler, String name, boolean useAsync) {
-        config.setProperty(Properties.Handler.PublicationError, publicationErrorHandler);
+        config.addPublicationErrorHandler(publicationErrorHandler);
         config.addConfigurationErrorHandler(configurationErrorHandler);
         PubSubSupport<BusMessage> eventBus;
         eventBus = (useAsync) ? new MBassador<>(config) : new SyncMessageBus<>(config);
-        ((AbstractPubSubSupport) eventBus).addErrorHandler(publicationErrorHandler);
         log.debug("instantiated a {} Bus with id {}", name, eventBus.getRuntime()
                                                                     .get(Properties.Common.Id));
         return eventBus;
