@@ -29,7 +29,7 @@ This handler will receive all messages of type SubTestMessage or any subtype seq
 		// this handler will receive messages of type SubTestMessage
         // or any of its sub types that passes the given filter(s)
         @Handler(priority = 10,
-                  dispatch = delivery = Invoke.Synchronously,
+                  delivery = Invoke.Synchronously,
                   filters = {@Filter(Filters.SpecialMessage.class)})
         public void handleFiltered(SubTestMessage message) {
            //do something special here
