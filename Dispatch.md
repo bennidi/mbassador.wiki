@@ -3,7 +3,14 @@ MBassador supports synchronous and asynchronous modes for message publication as
 
 ## Message publication
 
-Publishing a message via one of the bus' publication methods will either block until the message has been delivered to all listeners (synchronous) or return immediately (asynchronous). An asynchronous message publication will be queued and processed by one of the workers which will then take care of invoking the handlers in the same way a synchronous publication would. The queue uses a FIFO model such that asynchronously published messages are processed in the order of publication. If more than one worker thread is used to process pending messages, they might still arrive out of order if the handling of one message is more expensive than its successor. This situation can be avoided if only one worker thread is configured to handle incoming asynchronous message publications. See class `Feature.AsynchronousMessageDispatch` for reference.
+Publishing a message via one of the bus' publication methods will either block until the message has been delivered to all listeners (synchronous) or return immediately (asynchronous). 
+
+An asynchronous message publication will be queued and processed by one of the workers which will then take care of invoking the handlers in the same way a synchronous publication would. The queue uses a FIFO model such that asynchronously published messages are processed in the order of publication.
+
+> NOTE: There is NO WAY to guarantee message ordering using asynchronous message publication in a 
+> multi-threaded environment. Because message publication is not an atomic operation it might be
+> interrupted without having pushed its message to the queue. Even with a single dispatcher thread working > on the queue of published messages, an ordered sequence of messages when published concurrently using 
+> multiple threads will not necessarily arrive in its original order.
 
 
 ## Handler invocation
