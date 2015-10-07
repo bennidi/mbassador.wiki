@@ -1,4 +1,4 @@
-To avoid confusion and increase precision of the available documentation, this page establishes a common vocabulary of the most relevant concepts.
+To avoid confusion and increase precision of the available documentation, this page establishes a bit of a common vocabulary used throughout the documentation.
 Specifically, the terms "event" and "message" have their own definition within the context of the message bus system and as such require some clarification.
 
 <h3>Message</h3>
