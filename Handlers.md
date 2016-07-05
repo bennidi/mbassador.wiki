@@ -5,7 +5,7 @@ of the specified message (the method parameter), the execution order of handlers
 
 ##Handler declaration
 
-The standard message handler definition looks like the following.It will
+The standard message handler definition looks like the following. It will
 receive all messages of type TestMessage or any subtype sequentially.
 
         // every message of type TestMessage or any subtype will be delivered
@@ -42,6 +42,8 @@ This handler will receive all messages of type SubTestMessage or any subtype seq
             // the envelope will contain either an instance of TestMessage or TestMessage2
             // if rejectSubtypes were set to 'false' (default) also subtypes of TestMessage or TestMessage2 would be allowed
         }
+
+Note that MBassador invokes the handlers via reflection (under the hood, handlers are found by calling getDeclaredMethods() on each class that subscribed to the bus). For this reason, it is possible to declare handler methods with any modifier. They can be public, protected, package-friendly or even private.
 
 ##Annotation properties
 
