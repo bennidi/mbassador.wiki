@@ -1,4 +1,4 @@
-##Introduction
+## Introduction
 
 + implementation of pub sub pattern; decouples components communication by using messages|events as senders and receivers common protocol.
 + listeners have to be subscribed explicitly; their configuration is provided declaratively using annotations
@@ -9,11 +9,11 @@
 + mbassador provides fully concurrent (aka thread-safe) sync/async bus implementation and sync-only bus out-of-the-box
 
 
-##Instantiation
+## Instantiation
 
 Any bus implementation provided by mbassador is quite a POJO and users may create as many instances as they see fit for their use cases. Depending on the scenario there might be different bus implementations for different scopes as in web frameworks - as described in [[guice-integration]].
 
-###Constructors
+### Constructors
 
 + each bus provides a default (non-arg) constructor to be used for the standard use cases
 + explicit configuration is recommended (and easy to do)
@@ -24,7 +24,7 @@ Any bus implementation provided by mbassador is quite a POJO and users may creat
        
         
 
-###Configuration
+### Configuration
 
 + Based on common configuration object that is passed as constructor argument, ref-javadoc:IBusConfiguration
 + Configuration object is validated and properties are transferred/applied to the bus instance; see code of constructor of ref-javadoc:AbstractPubSubSupport
@@ -32,7 +32,7 @@ Any bus implementation provided by mbassador is quite a POJO and users may creat
 + Note: Configuration objects should not be shared across bus instances!
 
 
-###Features
+### Features
 
 + Configuration composed of features relating to different capabilities provided by each bus type
 + A feature groups related properties into a coherent view and allow to provide custom constructors for convenient instantiation
@@ -45,7 +45,7 @@ Any bus implementation provided by mbassador is quite a POJO and users may creat
              .addPublicationErrorHandler(new IPublicationErrorHandler{...})
              .setProperty(Properties.Common.Id, "global bus")); // this is used for identification in #toString
 
-##Listeners
+## Listeners
 
 + Any class with handlers (defined or inherited)
 
@@ -68,7 +68,7 @@ Any bus implementation provided by mbassador is quite a POJO and users may creat
          }
  
 
-###Handlers
+### Handlers
 
 + specified using annotations: ref-javadoc (@Handler, @Enveloped)
 + support for inheritance from super classes (interfaces not yet supported, see #67)
@@ -92,31 +92,31 @@ Any bus implementation provided by mbassador is quite a POJO and users may creat
 + read [[Handlers]] for more details on configuration inheritance and 
 
 
-###Subscription
+### Subscription
 
 + The process of adding a listener (instance with defined handlers) to a bus
 + Configuration is read from class metadata (annotations) and applied to the internal reference
 + 
 
 
-##Message publication
+## Message publication
 
-###Publication modes
+### Publication modes
 
-###Dispatch
+### Dispatch
 
-###Filtering
-
-
-##Error handling
+### Filtering
 
 
+## Error handling
 
-##Extensions
 
-###Custom invocation
 
-###Custom annotations
+## Extensions
+
+### Custom invocation
+
+### Custom annotations
 
 
 
