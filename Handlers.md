@@ -3,7 +3,7 @@ is delivered to a specific listener. There are properties to control the handlin
 of the specified message (the method parameter), the execution order of handlers for the same message type, filters, delivery modes etc.
 
 
-##Handler declaration
+## Handler declaration
 
 The standard message handler definition looks like the following. It will
 receive all messages of type TestMessage or any subtype sequentially.
@@ -45,7 +45,7 @@ This handler will receive all messages of type SubTestMessage or any subtype seq
 
 Note that MBassador invokes the handlers via reflection (under the hood, handlers are found by calling getDeclaredMethods() on each class that subscribed to the bus). For this reason, it is possible to declare handler methods with any modifier. They can be public, protected, package-friendly or even private.
 
-##Annotation properties
+## Annotation properties
 
 |Property|Description|Default|
 |---|---|---|
@@ -54,7 +54,7 @@ Note that MBassador invokes the handlers via reflection (under the hood, handler
 |rejectSubtypes|The primary message type consumed by a message handler is determined by the type of its parameter.Polymorphism does allow any sub type of that message type to be delivered to the handler as well, which is the default behaviour of any message handler. The handler can be configured to not receive any sub types by specifying thus using this property.|false|
 |enabled|A handler can be explicitly disabled to not take part in message delivery.|true|
 
-##Enveloped messages
+## Enveloped messages
 
 Since one parameter (the message) does not offer a great deal of flexibility if different types of messages should be consumed, there exists the possibility to wrap a message inside an envelope. An enveloped message handler specifies the message type it consumes by using the @Enveloped annotation in addition to the @Handler annotation. All configurations of @Handler apply to each of the specified message types.
 
@@ -66,7 +66,7 @@ Since one parameter (the message) does not offer a great deal of flexibility if 
         }
 
 
-##Inheritance##
+## Inheritance
 
 Message handler inheritance corresponds to inheritance of methods as defined in the Java language itself. A subclass of any class that defines message handlers will inherit these handler and their configuration. It is possible to change (override) the configuration simply by overriding the super class' method and specifying a different configuration. This way, it is also possible to deactivate a message handler of a super class by using the "enabled" property on the overridden method. If a class overrides a method that is configured as a message handler in one of its super classes it is still considered a message handler but of course the implementation of the overriding class will be used.
 
